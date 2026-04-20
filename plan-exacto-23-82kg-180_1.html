@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan · 23 años · 82 kg · 1.80 m</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:#0E0E0E; --dark:#161616; --card:#1C1C1C; --border:#2A2A2A;
+    --muted:#555; --text:#E8E4DC; --dim:#999;
+    --lime:#C8F135; --orange:#F27C35; --blue:#4FA3C8; --red:#E05252; --white:#F5F1E8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Syne',sans-serif;background:var(--black);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+  .hero{background:var(--dark);border-bottom:1px solid var(--border);padding:2.5rem 2.5rem 2rem;position:relative;overflow:hidden;}
+  .hero::before{content:'82KG';position:absolute;right:-1rem;top:-1.5rem;font-family:'Bebas Neue',sans-serif;font-size:13rem;color:rgba(200,241,53,0.035);pointer-events:none;line-height:1;}
+  .hero-label{font-family:'Syne Mono',monospace;font-size:0.62rem;letter-spacing:0.2em;color:var(--lime);text-transform:uppercase;margin-bottom:0.7rem;}
+  .hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,7vw,5rem);line-height:0.9;color:var(--white);}
+  .hero h1 span{color:var(--lime);}
+  .hero-sub{margin-top:0.9rem;font-size:0.82rem;color:var(--dim);max-width:520px;line-height:1.65;}
+
+  .calc-box{background:rgba(200,241,53,0.05);border:1px solid rgba(200,241,53,0.18);border-radius:4px;padding:1rem 1.4rem;margin-top:1.2rem;font-family:'Syne Mono',monospace;font-size:0.68rem;color:var(--dim);line-height:2;max-width:620px;}
+  .calc-box strong{color:var(--lime);}
+  .calc-box .formula{color:var(--muted);font-size:0.63rem;}
+
+  nav{background:var(--dark);border-bottom:1px solid var(--border);display:flex;padding:0 2.5rem;overflow-x:auto;}
+  nav button{font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;background:none;border:none;color:var(--muted);padding:1rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.15s;}
+  nav button:hover{color:var(--text);}
+  nav button.active{color:var(--lime);border-bottom-color:var(--lime);}
+
+  /* Nippard sub-nav */
+  .sub-nav{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:1.5rem;overflow-x:auto;}
+  .sub-nav button{font-family:'Syne Mono',monospace;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;background:none;border:none;color:var(--muted);padding:0.7rem 1rem;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.15s;}
+  .sub-nav button:hover{color:var(--text);}
+  .sub-nav button.push.active{color:#e63946;border-bottom-color:#e63946;}
+  .sub-nav button.pull.active{color:#00b4d8;border-bottom-color:#00b4d8;}
+  .sub-nav button.legs.active{color:#06d6a0;border-bottom-color:#06d6a0;}
+  .sub-nav button.rest-btn.active{color:var(--dim);border-bottom-color:var(--dim);}
+  .sub-nav button.my-plan-btn.active{color:var(--lime);border-bottom-color:var(--lime);}
+
+  /* Nippard exercise cards */
+  .nip-day{display:none;}
+  .nip-day.active{display:block;animation:up 0.2s ease both;}
+  .nip-ex{background:var(--dark);border:1px solid var(--border);border-radius:4px;margin-bottom:0.5rem;overflow:hidden;position:relative;}
+  .nip-ex::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+  .nip-ex.push::before{background:#e63946;}
+  .nip-ex.pull::before{background:#00b4d8;}
+  .nip-ex.legs::before{background:#06d6a0;}
+  .nip-main{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem 1rem 1.5rem;cursor:pointer;}
+  .nip-num{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;line-height:1;color:var(--border);min-width:32px;}
+  .nip-body{flex:1;}
+  .nip-name{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.04em;color:var(--white);line-height:1.1;}
+  .nip-muscle{font-size:0.7rem;color:var(--dim);margin-top:0.2rem;letter-spacing:0.05em;}
+  .nip-toggle{font-family:'Syne Mono',monospace;font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;background:none;border:none;color:var(--muted);cursor:pointer;margin-top:0.4rem;padding:0;display:block;transition:color 0.15s;}
+  .nip-right{text-align:right;flex-shrink:0;}
+  .nip-sets-val{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;line-height:1;}
+  .nip-ex.push .nip-sets-val{color:#e63946;}
+  .nip-ex.pull .nip-sets-val{color:#00b4d8;}
+  .nip-ex.legs .nip-sets-val{color:#06d6a0;}
+  .nip-sets-label{font-size:0.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-family:'Syne Mono',monospace;}
+  .nip-tips{display:none;padding:0 1.2rem 1rem 1.5rem;border-top:1px solid var(--border);}
+  .nip-tips.open{display:block;}
+  .nip-tips-title{font-family:'Syne Mono',monospace;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin:0.8rem 0 0.6rem;}
+  .nip-tip{display:flex;gap:0.8rem;margin-bottom:0.6rem;font-size:0.78rem;color:var(--dim);line-height:1.6;}
+  .nip-tip strong{color:var(--text);}
+  .nip-bullet{font-weight:800;min-width:14px;}
+  .nip-ex.push .nip-bullet{color:#e63946;}
+  .nip-ex.pull .nip-bullet{color:#00b4d8;}
+  .nip-ex.legs .nip-bullet{color:#06d6a0;}
+
+  /* Nippard sched */
+  .nip-sched{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:1.5rem;}
+  .nip-cell{background:var(--card);padding:0.7rem 0.3rem;text-align:center;border-radius:3px;border-top:2px solid transparent;}
+  .nip-cell.push{border-top-color:#e63946;}
+  .nip-cell.pull{border-top-color:#00b4d8;}
+  .nip-cell.legs{border-top-color:#06d6a0;}
+  .nip-cell.rest{border-top-color:var(--border);}
+  .nip-cell-day{font-family:'Syne Mono',monospace;font-size:0.55rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:0.3rem;}
+  .nip-cell-type{font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:0.05em;}
+  .nip-cell.push .nip-cell-type{color:#e63946;}
+  .nip-cell.pull .nip-cell-type{color:#00b4d8;}
+  .nip-cell.legs .nip-cell-type{color:#06d6a0;}
+  .nip-cell.rest .nip-cell-type{color:var(--muted);}
+
+  /* Nippard principles */
+  .nip-principles{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.4rem;margin-top:1rem;}
+  .nip-principles-title{font-family:'Syne Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:#e63946;margin-bottom:1rem;}
+  .nip-principles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;}
+  .nip-p-title{font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;color:var(--white);margin-bottom:0.25rem;text-transform:uppercase;letter-spacing:0.04em;}
+  .nip-p-desc{font-size:0.75rem;color:var(--dim);line-height:1.6;}
+
+  /* rest screen nippard */
+  .nip-rest{text-align:center;padding:3rem 1rem;}
+  .nip-rest-icon{font-size:3rem;margin-bottom:1rem;}
+  .nip-rest-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.8rem;}
+  .nip-rest-body{font-size:0.8rem;color:var(--dim);line-height:1.8;max-width:360px;margin:0 auto;}
+
+  /* rutina selector */
+  .rutina-selector{display:flex;gap:0.8rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+  .rutina-tab{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:0.8rem 1.2rem;cursor:pointer;transition:all 0.15s;font-family:'Syne Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);}
+  .rutina-tab:hover{border-color:var(--lime);color:var(--text);}
+  .rutina-tab.active{background:rgba(200,241,53,0.08);border-color:var(--lime);color:var(--lime);}
+  .rutina-tab.nippard-tab.active{background:rgba(230,57,70,0.08);border-color:#e63946;color:#e63946;}
+  .rutina-panel{display:none;}
+  .rutina-panel.active{display:block;animation:up 0.2s ease both;}
+
+  main{padding:2rem 2.5rem;max-width:1100px;margin:0 auto;}
+  .section{display:none;animation:up 0.25s ease both;}
+  .section.active{display:block;}
+  @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  @media(max-width:680px){
+    .hero,main{padding-left:1.2rem;padding-right:1.2rem;}
+    nav{padding:0 0.8rem;}
+  }
+
+  .st{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:0.04em;color:var(--white);margin-bottom:0.2rem;}
+  .st span{color:var(--lime);}
+  .st-sub{font-size:0.78rem;color:var(--dim);margin-bottom:1.8rem;}
+
+  .card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.4rem;margin-bottom:1rem;}
+  .card-label{font-family:'Syne Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--lime);margin-bottom:0.6rem;}
+  .card-label.o{color:var(--orange);}.card-label.b{color:var(--blue);}.card-label.r{color:var(--red);}
+  .card h3{font-weight:700;font-size:1rem;color:var(--white);margin-bottom:0.5rem;}
+
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
+  @media(max-width:680px){.g2,.g3{grid-template-columns:1fr;}}
+
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;margin-bottom:1.8rem;}
+  @media(max-width:680px){.stats-row{grid-template-columns:repeat(2,1fr);}}
+  .stat-box{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.2rem;text-align:center;}
+  .stat-n{font-family:'Bebas Neue',sans-serif;font-size:2.1rem;line-height:1;color:var(--lime);}
+  .stat-n.o{color:var(--orange);}.stat-n.b{color:var(--blue);}.stat-n.r{color:var(--red);}
+  .stat-l{font-family:'Syne Mono',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--dim);margin-top:0.3rem;}
+  .stat-detail{font-size:0.66rem;color:var(--muted);margin-top:0.15rem;}
+
+  .macro-row{display:flex;height:10px;border-radius:3px;overflow:hidden;margin:1rem 0 0.5rem;}
+  .macro-labels{display:flex;gap:1.5rem;font-family:'Syne Mono',monospace;font-size:0.65rem;color:var(--dim);flex-wrap:wrap;}
+  .macro-labels span{display:flex;align-items:center;gap:0.4rem;}
+  .mac-dot{width:8px;height:8px;border-radius:1px;}
+
+  .meal{background:var(--dark);border:1px solid var(--border);border-left:3px solid var(--lime);border-radius:0 4px 4px 0;padding:1rem 1.2rem;margin-bottom:0.7rem;}
+  .meal.o{border-left-color:var(--orange);}.meal.b{border-left-color:var(--blue);}.meal.r{border-left-color:var(--red);}
+  .meal-time{font-family:'Syne Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;color:var(--dim);text-transform:uppercase;margin-bottom:0.2rem;}
+  .meal-name{font-weight:700;font-size:0.92rem;color:var(--white);margin-bottom:0.35rem;}
+  .meal-items{font-size:0.8rem;color:var(--dim);line-height:1.75;}
+  .meal-items strong{color:var(--text);}
+  .meal-macros{display:flex;gap:1.2rem;margin-top:0.6rem;font-family:'Syne Mono',monospace;font-size:0.64rem;color:var(--dim);flex-wrap:wrap;}
+  .meal-macros span{color:var(--text);font-weight:700;}
+  .meal-total{background:rgba(200,241,53,0.07);border:1px solid rgba(200,241,53,0.2);border-radius:3px;padding:0.8rem 1rem;margin-top:1rem;font-family:'Syne Mono',monospace;font-size:0.7rem;color:var(--lime);display:flex;gap:2rem;flex-wrap:wrap;}
+
+  .day-header{display:flex;align-items:center;gap:1rem;padding:1rem 1.4rem;background:var(--dark);border:1px solid var(--border);border-radius:4px;margin-bottom:0.4rem;cursor:pointer;transition:border-color 0.15s;}
+  .day-header:hover{border-color:var(--lime);}
+  .day-header.open{border-color:var(--lime);border-bottom-left-radius:0;border-bottom-right-radius:0;}
+  .day-num{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--lime);line-height:1;min-width:30px;}
+  .day-info{flex:1;}
+  .day-title{font-weight:700;font-size:0.92rem;color:var(--white);}
+  .day-sub{font-size:0.7rem;color:var(--dim);margin-top:0.1rem;font-family:'Syne Mono',monospace;}
+  .day-badge{font-family:'Syne Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.7rem;border-radius:2px;border:1px solid var(--border);color:var(--dim);}
+  .day-badge.fuerza{border-color:var(--orange);color:var(--orange);}
+  .day-badge.cardio{border-color:var(--blue);color:var(--blue);}
+  .day-badge.descanso{border-color:var(--muted);color:var(--muted);}
+  .day-arrow{color:var(--muted);font-size:0.85rem;transition:transform 0.2s;}
+  .day-header.open .day-arrow{transform:rotate(180deg);}
+  .day-body{display:none;background:var(--card);border:1px solid var(--lime);border-top:none;border-radius:0 0 4px 4px;padding:1.2rem;margin-bottom:1rem;}
+  .day-body.open{display:block;}
+
+  .ex-table{width:100%;border-collapse:collapse;}
+  .ex-table th{font-family:'Syne Mono',monospace;font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0.5rem 0.6rem;border-bottom:1px solid var(--border);}
+  .ex-table td{padding:0.65rem 0.6rem;font-size:0.8rem;border-bottom:1px solid var(--border);vertical-align:top;}
+  .ex-table tr:last-child td{border-bottom:none;}
+  .ex-name{color:var(--white);font-weight:600;}
+  .ex-tip{font-size:0.68rem;color:var(--dim);margin-top:0.15rem;font-style:italic;}
+  .ex-sets{font-family:'Syne Mono',monospace;font-size:0.74rem;color:var(--lime);white-space:nowrap;}
+  .ex-rest{font-family:'Syne Mono',monospace;font-size:0.7rem;color:var(--dim);white-space:nowrap;}
+
+  .energy-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border);align-items:flex-start;}
+  .energy-item:last-child{border-bottom:none;}
+  .energy-icon{font-size:1.3rem;min-width:32px;text-align:center;margin-top:2px;}
+  .energy-title{font-weight:700;font-size:0.9rem;color:var(--white);margin-bottom:0.2rem;}
+  .energy-desc{font-size:0.79rem;color:var(--dim);line-height:1.6;}
+  .energy-desc strong{color:var(--lime);}
+
+  .note-box{background:rgba(200,241,53,0.05);border:1px solid rgba(200,241,53,0.2);border-radius:4px;padding:1rem 1.2rem;font-size:0.78rem;color:var(--dim);line-height:1.6;margin-bottom:1.5rem;}
+  .note-box strong{color:var(--lime);}
+
+  .highlight{background:rgba(200,241,53,0.07);border:1px solid rgba(200,241,53,0.2);border-radius:4px;padding:0.9rem 1.2rem;margin:1rem 0;font-size:0.8rem;color:var(--text);line-height:1.65;}
+  .highlight strong{color:var(--lime);font-family:'Syne Mono',monospace;}
+
+  .timeline{position:relative;padding-left:2rem;}
+  .timeline::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--border);}
+  .tl-item{position:relative;margin-bottom:1.1rem;}
+  .tl-item::before{content:'';position:absolute;left:-1.75rem;top:6px;width:8px;height:8px;border-radius:50%;background:var(--lime);border:2px solid var(--black);}
+  .tl-time{font-family:'Syne Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;color:var(--lime);text-transform:uppercase;margin-bottom:0.1rem;}
+  .tl-desc{font-size:0.82rem;color:var(--text);font-weight:600;}
+  .tl-note{font-size:0.73rem;color:var(--dim);margin-top:0.1rem;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">// 23 años · Hombre · 82 kg · 1.80 m — cálculo exacto</div>
+  <h1>TU PLAN<br><span>EXACTO</span></h1>
+  <p class="hero-sub">Calculado con tus datos reales. No estimaciones. Mifflin-St Jeor + factor de actividad ajustado a 4 días de gym y cardio.</p>
+
+  <div class="calc-box">
+    <strong>// Mifflin-St Jeor — Hombre</strong><br>
+    <span class="formula">TMB = (10 × peso) + (6.25 × altura cm) − (5 × edad) + 5</span><br>
+    TMB = (10 × 82) + (6.25 × 180) − (5 × 23) + 5<br>
+    TMB = 820 + 1,125 − 115 + 5 = <strong>1,835 kcal</strong><br>
+    × 1.55 (moderadamente activo, 4 días gym) = <strong>2,844 kcal TDEE</strong><br>
+    − 350 kcal déficit moderado = <strong>Target: 2,500 kcal/día</strong><br>
+    Proteína: 2g × 82 kg = <strong>164g · Carbos: 250g · Grasas: 72g</strong>
+  </div>
+</div>
+
+<nav>
+  <button class="active" onclick="show('overview')">Vista general</button>
+  <button onclick="show('dieta')">Dieta</button>
+  <button onclick="show('rutina')">Rutina</button>
+  <button onclick="show('energia')">Energía</button>
+</nav>
+
+<main>
+
+<!-- OVERVIEW -->
+<div class="section active" id="overview">
+  <div class="st">TUS <span>NÚMEROS</span></div>
+  <div class="st-sub">23 años · Hombre · 82 kg · 1.80 m — déficit de 350 kcal para perder grasa sin perder músculo</div>
+
+  <div class="note-box">
+    <strong>⚠️ Importante:</strong> Estos cálculos son una estimación científica sólida basada en fórmulas validadas. No reemplazan a un médico o nutricionista. Si el cansancio persiste más de 3 semanas aplicando el plan, hacete un chequeo de tiroides, hierro y vitamina D — son causas médicas frecuentes que ningún plan puede resolver.
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-n">2,500</div>
+      <div class="stat-l">Kcal / día</div>
+      <div class="stat-detail">TDEE 2,844 − 350</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n o">164g</div>
+      <div class="stat-l">Proteína</div>
+      <div class="stat-detail">2g × 82 kg</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n b">250g</div>
+      <div class="stat-l">Carbohidratos</div>
+      <div class="stat-detail">energía + recuperación</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-n r">72g</div>
+      <div class="stat-l">Grasas</div>
+      <div class="stat-detail">hormonas + cerebro</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-label">📊 Por qué 2,500 kcal y no menos</div>
+      <h3>El déficit correcto para vos</h3>
+      <p style="font-size:0.82rem;color:var(--dim);line-height:1.75;">
+        Tu cuerpo gasta ~2,844 kcal al día con 4 entrenamientos semanales. Comer 2,500 crea un déficit de 350 kcal — suficiente para perder <strong style="color:var(--text);">~0.3 kg de grasa por semana</strong> sin catabolizar músculo ni bajar el metabolismo. Comer menos de 2,000 con 82 kg sería un error: perderías músculo y te quedarías sin energía.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-label o">⚡ 164g de proteína: cómo distribuirla</div>
+      <h3>~33g por comida · 5 tomas</h3>
+      <p style="font-size:0.82rem;color:var(--dim);line-height:1.75;">
+        El músculo sintetiza proteína en tandas de ~35–40g cada 3–4 horas. Comer 164g en 2 comidas es menos efectivo que en 4–5 tomas. El plan distribuye la proteína a lo largo del día para <strong style="color:var(--text);">maximizar síntesis muscular y mantener saciedad constante</strong>.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-label b">📅 Tu semana</div>
+      <h3>4 gym + 2 cardio + 1 descanso</h3>
+      <div class="timeline" style="margin-top:0.6rem;">
+        <div class="tl-item"><div class="tl-time">Lunes</div><div class="tl-desc">💪 Pecho + Tríceps</div></div>
+        <div class="tl-item"><div class="tl-time">Martes</div><div class="tl-desc">🏃 Cardio zona 2 — 35 min corriendo</div></div>
+        <div class="tl-item"><div class="tl-time">Miércoles</div><div class="tl-desc">💪 Espalda + Bíceps</div></div>
+        <div class="tl-item"><div class="tl-time">Jueves</div><div class="tl-desc">🟡 Descanso activo</div></div>
+        <div class="tl-item"><div class="tl-time">Viernes</div><div class="tl-desc">💪 Hombros + Core</div></div>
+        <div class="tl-item"><div class="tl-time">Sábado</div><div class="tl-desc">💪 Piernas completo</div></div>
+        <div class="tl-item"><div class="tl-time">Domingo</div><div class="tl-desc">🏃 Cardio opcional / Descanso</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label r">📈 Timeline real de resultados</div>
+      <h3>Qué esperar semana a semana</h3>
+      <div style="font-size:0.8rem;color:var(--dim);line-height:2.1;">
+        <strong style="color:var(--text);">Semana 1–2:</strong> Más energía, menos hinchazón abdominal<br>
+        <strong style="color:var(--text);">Semana 3–4:</strong> Fuerza sube, peso baja 1–2 kg (agua + grasa)<br>
+        <strong style="color:var(--text);">Mes 2:</strong> Cambio visible en espejo y en cómo te queda la ropa<br>
+        <strong style="color:var(--text);">Mes 3:</strong> Músculo notorio, −3 a −4 kg de grasa real<br>
+        <strong style="color:var(--text);">Mes 4–6:</strong> Recomposición sólida, cuerpo diferente
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIETA -->
+<div class="section" id="dieta">
+  <div class="st"><span>DIETA</span> EXACTA</div>
+  <div class="st-sub">2,500 kcal · 164g proteína · 250g carbos · 72g grasas — para 82 kg / 1.80 m / 23 años</div>
+
+  <div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-label">Distribución de macros — tus números</div>
+    <div class="macro-row">
+      <div style="width:26%;background:var(--lime);opacity:0.9;"></div>
+      <div style="width:40%;background:var(--orange);opacity:0.9;"></div>
+      <div style="width:34%;background:var(--blue);opacity:0.9;"></div>
+    </div>
+    <div class="macro-labels">
+      <span><span class="mac-dot" style="background:var(--lime)"></span>Proteína 26% · 164g · 656 kcal</span>
+      <span><span class="mac-dot" style="background:var(--orange)"></span>Carbos 40% · 250g · 1,000 kcal</span>
+      <span><span class="mac-dot" style="background:var(--blue)"></span>Grasas 34% · 72g · 648 kcal</span>
+    </div>
+    <div class="highlight" style="margin-top:1rem;margin-bottom:0;">
+      Necesitás <strong>164g de proteína cada día</strong>, sean días de gym o no. Eso es ~33g por comida en 5 tomas. El menú abajo ya lo distribuye perfectamente — no necesitás contar nada si seguís el plan.
+    </div>
+  </div>
+
+  <div style="font-family:'Syne Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;color:var(--lime);text-transform:uppercase;margin-bottom:0.8rem;">— Día de entrenamiento · 2,500 kcal</div>
+
+  <div class="meal">
+    <div class="meal-time">07:00 · Desayuno</div>
+    <div class="meal-name">Avena + 4 huevos + fruta</div>
+    <div class="meal-items">
+      <strong>90g avena</strong> (seca) con leche descremada o agua ·
+      <strong>3 huevos enteros + 2 claras</strong> revueltos ·
+      <strong>1 plátano mediano</strong> ·
+      Café negro (recién pasados 90 min de haber despertado)
+    </div>
+    <div class="meal-macros">Kcal: <span>~630</span> · Prot: <span>38g</span> · Carbs: <span>75g</span> · Grasas: <span>17g</span></div>
+  </div>
+
+  <div class="meal o">
+    <div class="meal-time">10:30 · Snack mañana</div>
+    <div class="meal-name">Yogur griego + almendras + fruta</div>
+    <div class="meal-items">
+      <strong>220g yogur griego natural</strong> (sin azúcar) ·
+      <strong>25g almendras</strong> ·
+      <strong>100g arándanos o frutillas</strong>
+    </div>
+    <div class="meal-macros">Kcal: <span>~330</span> · Prot: <span>24g</span> · Carbs: <span>22g</span> · Grasas: <span>14g</span></div>
+  </div>
+
+  <div class="meal b">
+    <div class="meal-time">13:30 · Almuerzo (cerca del entreno)</div>
+    <div class="meal-name">200g pollo/res + arroz + vegetales</div>
+    <div class="meal-items">
+      <strong>200g pechuga de pollo</strong> a la plancha (o 180g res magra / 2.5 latas atún) ·
+      <strong>1.5 tazas arroz cocido</strong> ·
+      <strong>Vegetales salteados</strong> (brócoli, espinaca, morrón) ·
+      <strong>1 cdta aceite de oliva</strong> · Ajo, sal, especias
+    </div>
+    <div class="meal-macros">Kcal: <span>~680</span> · Prot: <span>52g</span> · Carbs: <span>88g</span> · Grasas: <span>11g</span></div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-time">17:00 · Post-entreno</div>
+    <div class="meal-name">Shake de proteína + plátano</div>
+    <div class="meal-items">
+      <strong>1 scoop whey (~25–30g proteína)</strong> en agua o leche ·
+      <strong>1 plátano</strong> ·
+      Opcional: <strong>1 cdta mantequilla de maní</strong><br>
+      <em style="font-size:0.72rem;color:var(--muted);">Sin whey: 180g queso cottage + 1 plátano + 1 cda miel</em>
+    </div>
+    <div class="meal-macros">Kcal: <span>~300</span> · Prot: <span>30g</span> · Carbs: <span>38g</span> · Grasas: <span>4g</span></div>
+  </div>
+
+  <div class="meal r">
+    <div class="meal-time">20:30 · Cena</div>
+    <div class="meal-name">Salmón o tilapia + camote + ensalada</div>
+    <div class="meal-items">
+      <strong>180g salmón</strong> (o tilapia, merluza, o 5 claras + 1 huevo entero) ·
+      <strong>120g camote al horno</strong> ·
+      <strong>Ensalada grande</strong>: lechuga, tomate, pepino, ½ palta ·
+      <strong>Jugo de limón + sal</strong>
+    </div>
+    <div class="meal-macros">Kcal: <span>~490</span> · Prot: <span>38g</span> · Carbs: <span>38g</span> · Grasas: <span>18g</span></div>
+  </div>
+
+  <div class="meal-total">
+    <span>TOTAL: <strong>~2,430 kcal</strong></span>
+    <span>Proteína: <strong>182g ✓</strong></span>
+    <span>Carbos: <strong>261g ✓</strong></span>
+    <span>Grasas: <strong>64g ✓</strong></span>
+    <span style="color:var(--dim);font-size:0.62rem;">±70 kcal por tamaño exacto de porciones</span>
+  </div>
+
+  <div style="font-family:'Syne Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;color:var(--orange);text-transform:uppercase;margin:1.5rem 0 0.8rem;">— Día de descanso · ~2,100 kcal (reducís carbos, mantenés proteína)</div>
+
+  <div class="card">
+    <p style="font-size:0.82rem;color:var(--dim);line-height:1.75;">
+      Sin entrenamiento tu gasto baja ~300 kcal. Ajuste simple: <strong style="color:var(--text);">quita el arroz del almuerzo</strong> (reemplazá con más vegetales y legumbres), <strong style="color:var(--text);">sacá el camote de la cena</strong>, y <strong style="color:var(--text);">sacá el plátano del desayuno</strong>. Proteína igual en 164g+. Grasas igual. Resultado: ~2,100 kcal con déficit de ~750 kcal ese día — compensa si el día anterior comiste un poco más.
+    </p>
+  </div>
+
+  <div class="g3" style="margin-top:0.5rem;">
+    <div class="card">
+      <div class="card-label">Proteínas para tus 164g</div>
+      <div style="font-size:0.78rem;color:var(--dim);line-height:2.15;">
+        🐔 Pollo 200g → 50g prot<br>
+        🐟 Salmón 180g → 36g prot<br>
+        🥚 1 huevo entero → 6g prot<br>
+        🥛 Yogur griego 220g → 22g prot<br>
+        🥤 Whey 1 scoop → 25–30g prot<br>
+        🧀 Cottage 180g → 20g prot<br>
+        🥩 Res magra 150g → 38g prot
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label o">Carbos estratégicos</div>
+      <div style="font-size:0.78rem;color:var(--dim);line-height:2.15;">
+        🌾 Avena 90g → 55g carbs<br>
+        🍚 Arroz cocido 1.5 tazas → 65g<br>
+        🍠 Camote 120g → 28g carbs<br>
+        🍌 Plátano mediano → 25g carbs<br>
+        🫘 Lentejas cocidas 150g → 30g<br>
+        🍓 Frutillas 150g → 12g carbs<br>
+        🥦 Brócoli 200g → 10g carbs
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label b">Grasas buenas 72g/día</div>
+      <div style="font-size:0.78rem;color:var(--dim);line-height:2.15;">
+        🥑 ½ palta → 15g grasas<br>
+        🥜 Almendras 25g → 13g grasas<br>
+        🫒 Aceite oliva 1 cdta → 5g<br>
+        🐟 Salmón 180g → 11g grasas<br>
+        🥚 1 huevo entero → 5g grasas<br>
+        🥜 Mantequilla maní 1 cda → 8g<br>
+        🌻 Semillas girasol 20g → 9g
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0;border-color:rgba(242,124,53,0.3);">
+    <div class="card-label o">Lo que arruina el plan</div>
+    <p style="font-size:0.82rem;color:var(--dim);line-height:1.8;">
+      <strong style="color:var(--text);">Jugos y Gatorade</strong> — 500ml de jugo = 60g carbos que no te sacian nada. ·
+      <strong style="color:var(--text);">Saltarte proteína en el desayuno</strong> — sin proteína temprana el catabolismo muscular sube. ·
+      <strong style="color:var(--text);">Alcohol</strong> — 2 cervezas = ~300 kcal vacías + inhibe síntesis proteica 24h. ·
+      <strong style="color:var(--text);">Comer menos de 2,000 kcal</strong> pensando que acelera la pérdida — con 82 kg eso destruye músculo y baja tu metabolismo permanentemente.
+    </p>
+  </div>
+</div>
+
+<!-- RUTINA -->
+<div class="section" id="rutina">
+  <div class="st">RUTINA <span>GYM</span></div>
+  <div class="st-sub">Elegí tu plan de entrenamiento</div>
+
+  <!-- Selector -->
+  <div class="rutina-selector">
+    <div class="rutina-tab active" onclick="switchRutina('mi-plan', this)">📋 Mi plan · 4 días Upper/Lower</div>
+    <div class="rutina-tab nippard-tab" onclick="switchRutina('nippard', this)">🔬 Jeff Nippard · PPL 6 días</div>
+  </div>
+
+  <!-- MI PLAN -->
+  <div class="rutina-panel active" id="mi-plan">
+  <div class="note-box">
+    <strong>📈 La regla de oro:</strong> Cada vez que completés todas las series con buena forma → la próxima semana subís 2.5 kg en ejercicios de brazo, 5 kg en compuestos (sentadilla, press banca, peso muerto). Sin esa progresión el músculo no crece. El peso es el estímulo.
+  </div>
+
+  <!-- L -->
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-num">L</div>
+    <div class="day-info"><div class="day-title">Pecho + Tríceps</div><div class="day-sub">Lunes · ~60 min</div></div>
+    <span class="day-badge fuerza">Fuerza</span><span class="day-arrow">▼</span>
+  </div>
+  <div class="day-body">
+    <table class="ex-table">
+      <thead><tr><th>Ejercicio</th><th>Series × Reps</th><th>Descanso</th></tr></thead>
+      <tbody>
+        <tr><td><div class="ex-name">Press banca con barra</div><div class="ex-tip">Bajada lenta 3 seg. Codos a 60–70°. Principal constructor de pecho.</div></td><td class="ex-sets">4 × 8–10</td><td class="ex-rest">90 seg</td></tr>
+        <tr><td><div class="ex-name">Press inclinado mancuernas (45°)</div><div class="ex-tip">Pecho superior. Rango completo sin bloquear codos arriba.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-rest">75 seg</td></tr>
+        <tr><td><div class="ex-name">Fondos en paralelas</div><div class="ex-tip">Inclinado hacia adelante = más pecho. Recto = más tríceps.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-rest">60 seg</td></tr>
+        <tr><td><div class="ex-name">Aperturas cable cruzado</div><div class="ex-tip">Aprieta en el centro. No rebotar. Finaliza con manos juntas.</div></td><td class="ex-sets">3 × 12–15</td><td class="ex-rest">60 seg</td></tr>
+        <tr><td><div class="ex-name">Press francés barra Z</div><div class="ex-tip">Codos fijos apuntando al techo. Extensión total.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-rest">60 seg</td></tr>
+        <tr><td><div class="ex-name">Extensión tríceps cable cuerda</div><div class="ex-tip">Abrí la cuerda al final. Finisher — hacelo con buena contracción.</div></td><td class="ex-sets">3 × 15</td><td class="ex-rest">45 seg</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- M cardio -->
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-num">M</div>
+    <div class="day-info"><div class="day-title">Cardio Zona 2 · Correr</div><div class="day-sub">Martes · 35–45 min exterior</div></div>
+    <span class="day-badge cardio">Cardio</span><span class="day-arrow">▼</span>
+  </div>
+  <div class="day-body">
+    <div style="font-size:0.82rem;color:var(--dim);line-height:1.9;padding:0.4rem 0;">
+      <strong style="color:var(--text);">Zona 2 = podés hablar en oraciones cortas. FC ~130–145 bpm. Ritmo cómodo.</strong><br><br>
+      <strong style="color:var(--lime);">Protocolo semana 1–2 (retomando):</strong><br>
+      · 5 min caminata · 3 min trote + 1 min caminata (repetir 6–7 veces) · 5 min caminata<br><br>
+      <strong style="color:var(--lime);">Protocolo semana 3+:</strong><br>
+      · 5 min caminata · 30–35 min trote continuo · 5 min caminata<br><br>
+      <strong style="color:var(--lime);">Por qué zona 2 y no HIIT para empezar:</strong><br>
+      Quema grasa directamente como combustible, no agota el sistema nervioso, no interfiere con la recuperación muscular del gym. El HIIT es efectivo pero sobrecarga si entrenás 4 días de fuerza. Incorporalo después del mes 2.
+    </div>
+  </div>
+
+  <!-- X -->
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-num">X</div>
+    <div class="day-info"><div class="day-title">Espalda + Bíceps</div><div class="day-sub">Miércoles · ~60 min</div></div>
+    <span class="day-badge fuerza">Fuerza</span><span class="day-arrow">▼</span>
+  </div>
+  <div class="day-body">
+    <table class="ex-table">
+      <thead><tr><th>Ejercicio</th><th>Series × Reps</th><th>Descanso</th></tr></thead>
+      <tbody>
+        <tr><td><div class="ex-name">Peso muerto convencional</div><div class="ex-tip">Espalda neutral todo el tiempo. Empujá el piso, no jalés la barra.</div></td><td class="ex-sets">4 × 5–6</td><td class="ex-rest">2 min</td></tr>
+        <tr><td><div class="ex-name">Jalón al pecho polea ancha</div><div class="ex-tip">Jalá hasta las clavículas. Aprieta escápulas abajo al terminar.</div></td><td class="ex-sets">4 × 10–12</td><td class="ex-rest">75 seg</td></tr>
+        <tr><td><div class="ex-name">Remo con barra inclinado</div><div class="ex-tip">Pecho casi paralelo al piso. Jalá al ombligo. Aprieta espalda.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-rest">75 seg</td></tr>
+        <tr><td><div class="ex-name">Remo en cable sentado</div><div class="ex-tip">Rango completo: extiende, jalá, aprieta escápulas. Sin balanceo.</div></td><td class="ex-sets">3 × 12–15</td><td class="ex-rest">60 seg</td></tr>
+        <tr><td><div class="ex-name">Curl barra Z</div><div class="ex-tip">Codos fijos al cuerpo. Sin balanceo de tronco. Puro bíceps.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-rest">60 seg</td></tr>
+        <tr><td><div class="ex-name">Curl martillo mancuernas</div><div class="ex-tip">Agarre neutro (pulgar arriba). Trabaja braquial y antebrazo.</div></td><td class="ex-sets">3 × 12</td><td class="ex-rest">45 seg</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- J descanso -->
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-num">J</div>
+    <div class="day-info"><div class="day-title">Descanso activo</div><div class="day-sub">Jueves · Recuperación</div></div>
+    <span class="day-badge descanso">Descanso</span><span class="day-arrow">▼</span>
+  </div>
+  <div class="day-body">
+    <div style="font-size:0.82rem;color:var(--dim);line-height:1.9;padding:0.4rem 0;">
+      <strong style="color:var(--text);">El músculo crece en el descanso, no en el gym. Hoy también entrenás.</strong><br><br>
+      · 20 min caminata suave al aire libre<br>
+      · 10–15 min estiramientos: cadera, isquiotibiales, pecho, espalda baja<br>
+      · Foam roller si tenés acceso (cuádriceps y lumbares)<br>
+      · Comé bien, tomá agua, dormí bien<br><br>
+      No te saltes el jueves para "entrenar más". El sobreentrenamiento frena el progreso real.
+    </div>
+  </div>
+
+  <!-- V -->
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-num">V</div>
+    <div class="day-info"><div class="day-title">Hombros + Core</div><div class="day-sub">Viernes · ~55 min</div></div>
+    <span class="day-badge fuerza">Fuerza</span><span class="day-arrow">▼</span>
+  </div>
+  <div class="day-body">
+    <table class="ex-table">
+      <thead><tr><th>Ejercicio</th><th>Series × Reps</th><th>Descanso</th></tr></thead>
+      <tbody>
+        <tr><td><div class="ex-name">Press militar barra de pie</div><div class="ex-tip">Core apretado. No arqueés lumbar. Empujá recto arriba.</div></td><td class="ex-sets">4 × 8–10</td><td class="ex-rest">90 seg</td></tr>
+        <tr><td><div class="ex-name">Elevaciones laterales mancuernas</div><div class="ex-tip">Codos levemente doblados. Subí a nivel de hombros. No uses impulso.</div></td><td class="ex-sets">4 × 12–15</td><td class="ex-rest">60 seg</td></tr>
+        <tr><td><div class="ex-name">Elevaciones frontales alternas</div><div class="ex-tip">Peso moderado. Hombro delantero. Movimiento controlado.</div></td><td class="ex-sets">3 × 12</td><td class="ex-rest">60 seg</td></tr>
+        <tr><td><div class="ex-name">Pájaros hombro posterior</div><div class="ex-tip">Inclinado o en máquina peck-deck inversa. Hombro trasero.</div></td><td class="ex-sets">3 × 15</td><td class="ex-rest">60 seg</td></tr>
+        <tr><td><div class="ex-name">Plancha frontal</div><div class="ex-tip">Caderas alineadas. Sem 1: 3×30s → sumá 5 seg por semana.</div></td><td class="ex-sets">3 × 40 seg</td><td class="ex-rest">45 seg</td></tr>
+        <tr><td><div class="ex-name">Crunch en cable + oblicuos</div><div class="ex-tip">1 serie al frente + 1 al costado alternando.</div></td><td class="ex-sets">3 × 15</td><td class="ex-rest">45 seg</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- S piernas -->
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-num">S</div>
+    <div class="day-info"><div class="day-title">Piernas completo</div><div class="day-sub">Sábado · ~65 min</div></div>
+    <span class="day-badge fuerza">Fuerza</span><span class="day-arrow">▼</span>
+  </div>
+  <div class="day-body">
+    <table class="ex-table">
+      <thead><tr><th>Ejercicio</th><th>Series × Reps</th><th>Descanso</th></tr></thead>
+      <tbody>
+        <tr><td><div class="ex-name">Sentadilla con barra</div><div class="ex-tip">Hasta paralelo mínimo. Rodillas alineadas al pie. Core apretado.</div></td><td class="ex-sets">4 × 8–10</td><td class="ex-rest">2 min</td></tr>
+        <tr><td><div class="ex-name">Prensa de piernas</div><div class="ex-tip">Pies al ancho de hombros. No bloqueés rodillas. Rango completo.</div></td><td class="ex-sets">3 × 12–15</td><td class="ex-rest">90 seg</td></tr>
+        <tr><td><div class="ex-name">Peso muerto rumano</div><div class="ex-tip">Bajá hasta sentir el femoral estirado. Espalda recta siempre.</div></td><td class="ex-sets">3 × 10–12</td><td class="ex-rest">90 seg</td></tr>
+        <tr><td><div class="ex-name">Extensión de cuádriceps</div><div class="ex-tip">Pausa 1 seg arriba. Bajada controlada. Aislamiento limpio.</div></td><td class="ex-sets">3 × 15</td><td class="ex-rest">60 seg</td></tr>
+        <tr><td><div class="ex-name">Curl femoral acostado</div><div class="ex-tip">Excéntrico lento. No dejes caer el peso. Femoral clave.</div></td><td class="ex-sets">3 × 12</td><td class="ex-rest">60 seg</td></tr>
+        <tr><td><div class="ex-name">Elevación de pantorrillas de pie</div><div class="ex-tip">Rango completo. Pausa 1 seg arriba y abajo. Las gemelas aguantan mucho.</div></td><td class="ex-sets">4 × 20</td><td class="ex-rest">45 seg</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- D -->
+  <div class="day-header" onclick="toggleDay(this)">
+    <div class="day-num">D</div>
+    <div class="day-info"><div class="day-title">Cardio opcional / Descanso total</div><div class="day-sub">Domingo</div></div>
+    <span class="day-badge cardio">Opcional</span><span class="day-arrow">▼</span>
+  </div>
+  <div class="day-body">
+    <div style="font-size:0.82rem;color:var(--dim);line-height:1.9;padding:0.4rem 0;">
+      Si tenés energía: repetí el cardio zona 2 del martes, 30–35 min de trote tranquilo.<br>
+      Si estás cansado: descansá completamente. <strong style="color:var(--text);">Un domingo de descanso no arruina el plan — ignorar el cansancio sí puede arruinarlo.</strong><br><br>
+      El domingo también es buen día para preparar la comida de la semana (meal prep) para que seguir el plan sea fácil.
+    </div>
+  </div>
+  </div><!-- /mi-plan -->
+
+  <!-- NIPPARD PPL -->
+  <div class="rutina-panel" id="nippard">
+    <div class="note-box" style="border-color:rgba(230,57,70,0.3);background:rgba(230,57,70,0.05);">
+      <strong style="color:#e63946;">🔬 Rutina de Jeff Nippard — Push / Pull / Legs · 6 días</strong><br>
+      Basada en biomecánica y evidencia científica. Alta frecuencia (cada músculo 2×/semana). 90 min por sesión. Recomendada después de 2–3 meses de base con el plan de 4 días.
+    </div>
+
+    <!-- Schedule -->
+    <div class="nip-sched">
+      <div class="nip-cell push"><span class="nip-cell-day">Lun</span><span class="nip-cell-type">Push</span></div>
+      <div class="nip-cell pull"><span class="nip-cell-day">Mar</span><span class="nip-cell-type">Pull</span></div>
+      <div class="nip-cell legs"><span class="nip-cell-day">Mié</span><span class="nip-cell-type">Legs</span></div>
+      <div class="nip-cell push"><span class="nip-cell-day">Jue</span><span class="nip-cell-type">Push</span></div>
+      <div class="nip-cell pull"><span class="nip-cell-day">Vie</span><span class="nip-cell-type">Pull</span></div>
+      <div class="nip-cell legs"><span class="nip-cell-day">Sáb</span><span class="nip-cell-type">Legs</span></div>
+      <div class="nip-cell rest"><span class="nip-cell-day">Dom</span><span class="nip-cell-type">Rest</span></div>
+    </div>
+
+    <!-- Sub-nav PPL -->
+    <div class="sub-nav">
+      <button class="push active" onclick="showNip('push1',this)">Push 1</button>
+      <button class="pull" onclick="showNip('pull1',this)">Pull 1</button>
+      <button class="legs" onclick="showNip('legs1',this)">Legs 1</button>
+      <button class="push" onclick="showNip('push2',this)">Push 2</button>
+      <button class="pull" onclick="showNip('pull2',this)">Pull 2</button>
+      <button class="legs" onclick="showNip('legs2',this)">Legs 2</button>
+      <button class="rest-btn" onclick="showNip('niprest',this)">Descanso</button>
+    </div>
+
+    <!-- PUSH 1 -->
+    <div class="nip-day active" id="push1">
+      <div style="font-family:'Syne Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;color:#e63946;text-transform:uppercase;margin-bottom:0.8rem;">Lunes · Pecho foco · ~90 min</div>
+      <div class="nip-ex push"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">01</div><div class="nip-body"><div class="nip-name">Incline Barbell Bench Press</div><div class="nip-muscle">Pectoral superior · Deltoides anterior · Tríceps</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">4×6-8</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Ángulo 30–45°:</strong> Activa mejor el pectoral superior sin sobrecargar el deltoides anterior.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Codos a 45–75° del torso:</strong> Ni completamente tucked ni flared. Reduce estrés en el hombro.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Excéntrica controlada:</strong> Bajá en 2–3 segundos. La fase negativa genera más daño muscular.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Overload semanal:</strong> Cuando logrés 8 reps limpias en todas las series, subí el peso.</div></div></div></div>
+      <div class="nip-ex push"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">02</div><div class="nip-body"><div class="nip-name">Seated Cable Fly (Stretched)</div><div class="nip-muscle">Pectoral · Énfasis en estiramiento máximo</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×12-15</div><div class="nip-sets-label">+ drop set</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>"Abraza un árbol":</strong> El cue clásico de Nippard. Codos a la altura del pecho, movimiento circular.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Junta los codos, no las manos:</strong> Enfocate en llevar el codo al centro, no solo la mano.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Drop set en la última serie:</strong> Al fallar, bajá 50% el peso e inmediatamente seguí hasta el fallo de nuevo.</div></div></div></div>
+      <div class="nip-ex push"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">03</div><div class="nip-body"><div class="nip-name">Machine Shoulder Press</div><div class="nip-muscle">Deltoides anterior · Tríceps</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×10-12</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>S-Tier para deltoides anterior:</strong> Máquina sobre press libre de pie — más carga, menos riesgo articular.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Sin bloqueo arriba:</strong> Mantené tensión constante. No descanses en la posición alta.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Tempo 2-2:</strong> 2 segundos subiendo, 2 bajando. Nada de rebotes.</div></div></div></div>
+      <div class="nip-ex push"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">04</div><div class="nip-body"><div class="nip-name">Cable Lateral Raise</div><div class="nip-muscle">Deltoides lateral · Anchura de hombros</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×15-20</div><div class="nip-sets-label">+ MYO reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>#1 para lateral:</strong> El cable mantiene tensión constante en todo el arco. El mancuerno pierde tensión abajo.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Egyptian style:</strong> Agarrate a algo con la mano libre, inclinate y pasá el cable detrás de la espalda. Mayor pre-estiramiento.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>MYO reps en la última serie:</strong> Fallá → 3–5 respiraciones → 3–5 reps más. Repetí 2–3 veces.</div></div></div></div>
+      <div class="nip-ex push"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">05</div><div class="nip-body"><div class="nip-name">Overhead Cable Tricep Extension</div><div class="nip-muscle">Tríceps — Cabeza larga (máximo estiramiento)</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×10-12</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Supera al cable pushdown:</strong> El overhead extension activa más la cabeza larga por el estiramiento superior.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Codos fijos hacia arriba:</strong> No dejes que se abran. Los codos son el pivote, no se mueven.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Estiramiento máximo abajo:</strong> Buscá el mayor rango posible antes de extender.</div></div></div></div>
+    </div>
+
+    <!-- PULL 1 -->
+    <div class="nip-day" id="pull1">
+      <div style="font-family:'Syne Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;color:#00b4d8;text-transform:uppercase;margin-bottom:0.8rem;">Martes · Espalda foco · ~90 min</div>
+      <div class="nip-ex pull"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">01</div><div class="nip-body"><div class="nip-name">Chest Supported Row</div><div class="nip-muscle">Trapecio medio · Romboides · Dorsal</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">4×8-10</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>El mejor remo:</strong> El apoyo en el pecho elimina impulso y estrés lumbar. Aísla la espalda al 100%.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Protracción escapular al bajar:</strong> Dejá que los hombros vayan hacia adelante para maximizar el estiramiento.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Aplastá el lápiz:</strong> Al subir, imaginá aplastar un lápiz entre los omóplatos.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Usá straps:</strong> No dejes que el agarre limite el trabajo de espalda.</div></div></div></div>
+      <div class="nip-ex pull"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">02</div><div class="nip-body"><div class="nip-name">Close Grip Lat Pulldown</div><div class="nip-muscle">Dorsal ancho · Teres mayor</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×10-12</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Inclinación 15–20° hacia atrás:</strong> Mejora la línea de fuerza y activa más el dorsal.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Falso agarre (thumbless):</strong> Reduce activación del antebrazo y mejora conexión mente-músculo con el dorsal.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Reps parciales al fallo:</strong> Cuando no completes el rango, continuá con la mitad superior del recorrido.</div></div></div></div>
+      <div class="nip-ex pull"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">03</div><div class="nip-body"><div class="nip-name">Reverse Pec Deck</div><div class="nip-muscle">Deltoides posterior · Trapecio</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×15-20</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>S-Tier para deltoides posterior:</strong> Posición lateral en la máquina crea pre-estiramiento superior.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Sentate de perfil:</strong> En vez de sentarte de frente, sentate de lado y barre el brazo en arco.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Cue de dinero:</strong> "Imaginá recoger billetes del suelo con tu envergadura."</div></div></div></div>
+      <div class="nip-ex pull"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">04</div><div class="nip-body"><div class="nip-name">Bayesian Cable Curl</div><div class="nip-muscle">Bíceps · Mayor estiramiento que cualquier curl</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×10-15</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Respaldado por estudios:</strong> Mayor crecimiento de bíceps. El brazo detrás del cuerpo da estiramiento único.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Codo fijo atrás SIEMPRE:</strong> No lo traigas hacia adelante al curlar. Eso es lo que hace especial este ejercicio.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Setup:</strong> Cable en posición baja, un paso hacia adelante del poste, de espaldas a la máquina.</div></div></div></div>
+    </div>
+
+    <!-- LEGS 1 -->
+    <div class="nip-day" id="legs1">
+      <div style="font-family:'Syne Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;color:#06d6a0;text-transform:uppercase;margin-bottom:0.8rem;">Miércoles · Cuádriceps foco · ~90 min</div>
+      <div class="nip-ex legs"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">01</div><div class="nip-body"><div class="nip-name">Back Squat</div><div class="nip-muscle">Cuádriceps · Glúteo · Erectores</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">4×6-8</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Profundidad ATG o paralelo:</strong> Rango completo para máxima activación de cuádriceps y glúteo.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Knees out cue:</strong> Empujá las rodillas hacia afuera alineadas con los pies en todo momento.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Excéntrica 3 seg:</strong> Bajá controlado. La velocidad de bajada determina el estímulo muscular.</div></div></div></div>
+      <div class="nip-ex legs"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">02</div><div class="nip-body"><div class="nip-name">Leg Press</div><div class="nip-muscle">Cuádriceps · Glúteo · Isquiotibiales</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×10-15</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Pies altos y separados para glúteo:</strong> Pies bajos y juntos para más cuádriceps.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>No bloqueés las rodillas:</strong> Mantené leve flexión arriba para no perder tensión muscular.</div></div></div></div>
+      <div class="nip-ex legs"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">03</div><div class="nip-body"><div class="nip-name">Leg Curl</div><div class="nip-muscle">Isquiotibiales · Gastrocnemios</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×10-15</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Excéntrico lento:</strong> Bajá en 3 seg. La fase negativa es donde más crecimiento del femoral ocurre.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Pausa en el estiramiento:</strong> 1 seg cuando la pierna está casi extendida. Maximiza el rango efectivo.</div></div></div></div>
+      <div class="nip-ex legs"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">04</div><div class="nip-body"><div class="nip-name">Leg Extension</div><div class="nip-muscle">Cuádriceps · Recto femoral</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×15-20</div><div class="nip-sets-label">+ drop set</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Máquina con rango profundo:</strong> Buscá una que permita estiramiento total. Ajustá el asiento hacia adelante si es necesario.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Pausa arriba:</strong> 1–2 segundos con la pierna extendida. Maximiza activación del recto femoral.</div></div></div></div>
+    </div>
+
+    <!-- PUSH 2 -->
+    <div class="nip-day" id="push2">
+      <div style="font-family:'Syne Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;color:#e63946;text-transform:uppercase;margin-bottom:0.8rem;">Jueves · Hombros + Pecho foco · ~90 min</div>
+      <div class="nip-ex push"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">01</div><div class="nip-body"><div class="nip-name">Flat DB Bench Press</div><div class="nip-muscle">Pectoral mayor · Deltoides anterior · Tríceps</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">4×8-12</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Codos a 45° al bajar:</strong> Elbow tuck al descender, luego fláreá al subir.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Mayor rango que la barra:</strong> Las mancuernas permiten bajar más y conseguir mayor estiramiento pectoral.</div></div></div></div>
+      <div class="nip-ex push"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">02</div><div class="nip-body"><div class="nip-name">Seated DB Overhead Press</div><div class="nip-muscle">Deltoides anterior y lateral · Tríceps</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">4×10-12</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Sentado para más carga:</strong> Más estabilidad, permite más peso sin comprometer los lumbares.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Sin bloqueo en la cima:</strong> Leve flexión del codo arriba para mantener tensión en el deltoides.</div></div></div></div>
+      <div class="nip-ex push"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">03</div><div class="nip-body"><div class="nip-name">Cable Lateral Raise (Egyptian)</div><div class="nip-muscle">Deltoides lateral · Anchura máxima</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×15-20</div><div class="nip-sets-label">+ MYO reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Cable detrás de la espalda:</strong> Pre-estiramiento superior al lateral normal. Máxima tensión en el deltoides lateral.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Codo ligeramente doblado:</strong> Reduce estrés articular y mejora la activación.</div></div></div></div>
+      <div class="nip-ex push"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">04</div><div class="nip-body"><div class="nip-name">Cable Crossover</div><div class="nip-muscle">Pectoral · Tensión constante en todo el arco</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×12-15</div><div class="nip-sets-label">+ drop set</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Tensión constante:</strong> El cable mantiene resistencia en todo el arco, a diferencia del mancuerno.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Drop set brutal en la última:</strong> Fallá → bajá 50% → continuá hasta fallar de nuevo.</div></div></div></div>
+      <div class="nip-ex push"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">05</div><div class="nip-body"><div class="nip-name">Cable Tricep Kickback</div><div class="nip-muscle">Tríceps · Cabeza lateral · Alto volumen</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×20-30</div><div class="nip-sets-label">pump finisher</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Finisher de alto volumen:</strong> 20–30 reps para bombear los tríceps al final. Peso liviano, tensión máxima.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Codo fijo, solo el antebrazo:</strong> No uses el hombro ni el torso. Aislamiento puro.</div></div></div></div>
+    </div>
+
+    <!-- PULL 2 -->
+    <div class="nip-day" id="pull2">
+      <div style="font-family:'Syne Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;color:#00b4d8;text-transform:uppercase;margin-bottom:0.8rem;">Viernes · Dorsal foco · ~90 min</div>
+      <div class="nip-ex pull"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">01</div><div class="nip-body"><div class="nip-name">Lat Pulldown Triple Agarre</div><div class="nip-muscle">Dorsal · Trapecio · Bíceps</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×10-12</div><div class="nip-sets-label">3 grips distintos</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Serie 1 — Ancho prono:</strong> Trapecio medio y dorsal superior. Jalá hacia el pecho, nunca detrás del cuello.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Serie 2 — Medio neutro:</strong> Activación equilibrada. Codos hacia las caderas al bajar.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Serie 3 — Cerrado supino:</strong> Más bíceps y dorsal inferior.</div></div></div></div>
+      <div class="nip-ex pull"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">02</div><div class="nip-body"><div class="nip-name">Deficit Pendlay Row</div><div class="nip-muscle">Dorsal · Trapecio · Romboides · Erectores</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">4×6-8</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Déficit para más ROM:</strong> Parate sobre plataformas o discos. La barra baja más y el dorsal se estira más.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Torso paralelo al suelo:</strong> Posición horizontal. Desafía más el trapecio y la espalda alta.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Reset en el piso cada rep:</strong> La Pendlay Row parte desde el suelo. Elimina el impulso.</div></div></div></div>
+      <div class="nip-ex pull"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">03</div><div class="nip-body"><div class="nip-name">Cable Face Pull</div><div class="nip-muscle">Deltoides posterior · Manguito rotador</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×15-20</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Salud del hombro:</strong> Esencial para balancear todo el trabajo de press. Protege el manguito rotador a largo plazo.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Cable alto, jalá a la cara:</strong> Abrí los codos al final como un doble bíceps. Activa la rotación externa.</div></div></div></div>
+      <div class="nip-ex pull"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">04</div><div class="nip-body"><div class="nip-name">Hammer Curl</div><div class="nip-muscle">Braquialis · Braquioradial · Bíceps</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×10-15</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Pico de bíceps:</strong> El braquialis cuando crece "empuja" el bíceps hacia arriba dándole más pico visual.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Agarre neutro toda la serie:</strong> Pulgar hacia arriba siempre. No supines la muñeca.</div></div></div></div>
+    </div>
+
+    <!-- LEGS 2 -->
+    <div class="nip-day" id="legs2">
+      <div style="font-family:'Syne Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;color:#06d6a0;text-transform:uppercase;margin-bottom:0.8rem;">Sábado · Isquios / Glúteo foco · ~90 min</div>
+      <div class="nip-ex legs"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">01</div><div class="nip-body"><div class="nip-name">Romanian Deadlift (RDL)</div><div class="nip-muscle">Isquiotibiales · Glúteo · Erectores</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">4×8-10</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Cue fundamental:</strong> "Empujá la cadera hacia atrás mientras el peso cae recto." Es bisagra de cadera, no doblar la cintura.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Usá straps:</strong> Si el agarre limita la conexión con los isquios, úsalos.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Sentí el isquio, no el lumbar:</strong> Si duele la espalda baja, revisá la bisagra.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Pará con la espalda plana:</strong> El rango es hasta donde mantengas la columna neutra.</div></div></div></div>
+      <div class="nip-ex legs"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">02</div><div class="nip-body"><div class="nip-name">Smith Machine Good Morning</div><div class="nip-muscle">Isquiotibiales · Glúteo · Erector espinal</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×10-15</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Bisagra pura:</strong> Similar al RDL pero con la barra en espalda. La Smith da estabilidad para enfocarse en el isquiotibial.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Rodillas ligeramente dobladas:</strong> No bloquees nunca. Mantené leve flexión para proteger la articulación.</div></div></div></div>
+      <div class="nip-ex legs"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">03</div><div class="nip-body"><div class="nip-name">Leg Extension</div><div class="nip-muscle">Cuádriceps · Recto femoral</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×15-20</div><div class="nip-sets-label">+ drop set</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Máquina con rango profundo:</strong> Ajustá el asiento hacia adelante si es necesario para mayor estiramiento.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Pausa arriba:</strong> 1–2 segundos con la pierna extendida. Maximiza activación del recto femoral.</div></div></div></div>
+      <div class="nip-ex legs"><div class="nip-main" onclick="nipToggle(this)"><div class="nip-num">04</div><div class="nip-body"><div class="nip-name">Hip Thrust</div><div class="nip-muscle">Glúteo mayor · Isquiotibiales</div><button class="nip-toggle">▼ Tips de Jeff</button></div><div class="nip-right"><div class="nip-sets-val">3×12-15</div><div class="nip-sets-label">sets × reps</div></div></div><div class="nip-tips"><div class="nip-tips-title">// Técnica Nippard</div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Mejor activación de glúteo:</strong> Alta activación comparada con sentadilla, respaldada por investigación.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>Barbilla al pecho:</strong> Evitá la hiperextensión lumbar. Mirá hacia abajo, no al techo.</div></div><div class="nip-tip"><span class="nip-bullet">—</span><div><strong>1 segundo arriba:</strong> Apretá el glúteo y mantené la contracción. No solo subas y bajes mecánicamente.</div></div></div></div>
+    </div>
+
+    <!-- REST NIPPARD -->
+    <div class="nip-day" id="niprest">
+      <div class="nip-rest">
+        <div class="nip-rest-icon">🔋</div>
+        <div class="nip-rest-title">Día de Descanso</div>
+        <div class="nip-rest-body">El músculo no crece durante el entrenamiento — crece durante la recuperación. Nippard lo repite constantemente.<br><br><strong style="color:var(--dim);">7–9 horas de sueño. 1.6–2.2g proteína/kg. Movilidad ligera opcional. Nada de entrenamiento intenso.</strong></div>
+      </div>
+    </div>
+
+    <!-- Principios Nippard -->
+    <div class="nip-principles">
+      <div class="nip-principles-title">// Principios Nippard</div>
+      <div class="nip-principles-grid">
+        <div><div class="nip-p-title">Progressive Overload</div><div class="nip-p-desc">Cada semana buscá agregar peso o una rep. Sin progresión no hay adaptación. Anotá siempre.</div></div>
+        <div><div class="nip-p-title">Excéntrica controlada</div><div class="nip-p-desc">Bajá siempre en 2–3 segundos. La fase negativa es donde más daño muscular (y crecimiento) ocurre.</div></div>
+        <div><div class="nip-p-title">Estiramiento = crecimiento</div><div class="nip-p-desc">Priorizá ejercicios con tensión en el punto de máximo estiramiento. Rango completo siempre.</div></div>
+        <div><div class="nip-p-title">Proteína 1.6–2.2g/kg</div><div class="nip-p-desc">Sin proteína suficiente, el entrenamiento no se convierte en músculo. Es parte del programa.</div></div>
+      </div>
+    </div>
+  </div><!-- /nippard -->
+
+</div>
+
+<!-- ENERGÍA -->
+<div class="section" id="energia">
+  <div class="st">MÁS <span>ENERGÍA</span></div>
+  <div class="st-sub">Por qué a los 23 años te cansás con 7 horas de sueño — y cómo arreglarlo</div>
+
+  <div class="card" style="border-color:rgba(200,241,53,0.22);margin-bottom:1.5rem;">
+    <div class="card-label">El diagnóstico real</div>
+    <p style="font-size:0.82rem;color:var(--dim);line-height:1.75;">
+      A los 23 con buena salud general, el cansancio crónico casi nunca es "falta de sueño". Es una combinación de: <strong style="color:var(--text);">glucosa inestable</strong> (desayunos de puro carbo), <strong style="color:var(--text);">cafeína mal usada</strong> que bloquea el sistema natural, <strong style="color:var(--text);">deshidratación crónica leve</strong>, <strong style="color:var(--text);">sueño fragmentado</strong> aunque sea largo, y el paradójico agotamiento del sedentarismo. Este plan ataca todos.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Los 7 cambios que más energía te dan</div>
+    <div class="energy-item">
+      <div class="energy-icon">🌅</div>
+      <div><div class="energy-title">Luz solar antes que el teléfono</div>
+      <div class="energy-desc">10 min de luz natural calibra el cortisol matutino — tu energizador biológico. Sin esta señal, el ciclo circadiano se desregula. <strong>Sin costo. Mayor impacto. Hacelo mañana.</strong></div></div>
+    </div>
+    <div class="energy-item">
+      <div class="energy-icon">💧</div>
+      <div><div class="energy-title">500ml agua al despertar — antes del café</div>
+      <div class="energy-desc">Después de 7h sin agua estás levemente deshidratado. Eso ya reduce función cognitiva ~10%. Agua con una pizca de sal de mar = electrolitos gratis. <strong>Ponete el vaso en la mesa de noche la noche anterior.</strong></div></div>
+    </div>
+    <div class="energy-item">
+      <div class="energy-icon">☕</div>
+      <div><div class="energy-title">Café: esperá 90 min tras despertar · último a las 14:00</div>
+      <div class="energy-desc">Al despertar el cortisol está en su pico natural — el café inmediato lo bloquea y creás tolerancia rápida. Esperá 90 min: el café dura más y el bajón de tarde casi desaparece. <strong>Café después de las 14:00 = peor sueño aunque duermas 7h.</strong></div></div>
+    </div>
+    <div class="energy-item">
+      <div class="energy-icon">🍳</div>
+      <div><div class="energy-title">38g de proteína en el desayuno</div>
+      <div class="energy-desc">Pan o cereal solo = pico de glucosa a las 7am + caída a las 9am = te quedás dormido en lo que sea. Con proteína + avena la glucosa es estable 4–5 horas. <strong>Este cambio solo te cambia la energía en 2–3 días.</strong></div></div>
+    </div>
+    <div class="energy-item">
+      <div class="energy-icon">🏃</div>
+      <div><div class="energy-title">Entrenamiento en la mañana o al mediodía</div>
+      <div class="energy-desc">El ejercicio eleva dopamina, norepinefrina y temperatura corporal — te da energía las próximas 4–6 horas. Si entrenás de noche puede costarte conciliar el sueño. <strong>Mediodía es el punto dulce para energía y sueño.</strong></div></div>
+    </div>
+    <div class="energy-item">
+      <div class="energy-icon">📵</div>
+      <div><div class="energy-title">Sin pantallas 45 min antes de dormir</div>
+      <div class="energy-desc">La luz azul suprime melatonina. Podés dormir 7h pero sin fases profundas (N3 y REM) el cuerpo no se recupera. <strong>Biblia, lectura física, música, conversación. Mejora en 5–7 días.</strong></div></div>
+    </div>
+    <div class="energy-item" style="border:none;">
+      <div class="energy-icon">💊</div>
+      <div><div class="energy-title">3 suplementos con evidencia real</div>
+      <div class="energy-desc">
+        <strong>Vitamina D3 (2,000–4,000 UI/día)</strong> — deficiencia muy frecuente en jóvenes de interior, causa fatiga crónica y baja testosterona. ·
+        <strong>Magnesio glicinato (300mg por la noche)</strong> — mejora sueño profundo, reduce cortisol nocturno. ·
+        <strong>Creatina monohidrato (5g/día con comida)</strong> — el más estudiado de la historia, mejora fuerza, energía cerebral y recuperación. Sin ciclos, todos los días.
+        <br><em style="color:var(--muted);">Consultá con tu médico antes — especialmente la vitamina D.</em>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0;">
+    <div class="card-label b">Tu horario ideal de lunes a viernes</div>
+    <div class="timeline" style="margin-top:0.8rem;">
+      <div class="tl-item"><div class="tl-time">06:30</div><div class="tl-desc">Despertar · Luz solar · 500ml agua</div><div class="tl-note">Sin teléfono los primeros 10–15 min</div></div>
+      <div class="tl-item"><div class="tl-time">07:00</div><div class="tl-desc">Desayuno proteico — avena + huevos</div><div class="tl-note">Proteína primero, siempre</div></div>
+      <div class="tl-item"><div class="tl-time">08:00</div><div class="tl-desc">Café negro (ya pasaron 90 min)</div><div class="tl-note">Sin azúcar, sin cremora</div></div>
+      <div class="tl-item"><div class="tl-time">10:30</div><div class="tl-desc">Snack — yogur griego + almendras</div><div class="tl-note">Glucosa estable hasta el almuerzo</div></div>
+      <div class="tl-item"><div class="tl-time">12:30–14:00</div><div class="tl-desc">Gym / Cardio + almuerzo post-entreno</div><div class="tl-note">Hora ideal de entrenamiento</div></div>
+      <div class="tl-item"><div class="tl-time">14:00</div><div class="tl-desc">Último café del día</div><div class="tl-note">Después: solo agua, mate sin azúcar o té verde</div></div>
+      <div class="tl-item"><div class="tl-time">17:00</div><div class="tl-desc">Post-entreno — shake + plátano</div><div class="tl-note">Ventana anabólica: proteína rápida</div></div>
+      <div class="tl-item"><div class="tl-time">20:30</div><div class="tl-desc">Cena ligera — pescado + vegetales</div><div class="tl-note">Sin carbos pesados de noche</div></div>
+      <div class="tl-item"><div class="tl-time">21:30</div><div class="tl-desc">Sin pantallas · modo calma</div><div class="tl-note">Biblia, lectura, música — lo que ya hacés 👌</div></div>
+      <div class="tl-item"><div class="tl-time">23:00</div><div class="tl-desc">Dormir · magnesio 30 min antes</div><div class="tl-note">Mismo horario todos los días — incluso finde</div></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx={overview:0,dieta:1,rutina:2,energia:3};
+  document.querySelectorAll('nav button')[idx[id]].classList.add('active');
+}
+function toggleDay(h){
+  h.nextElementSibling.classList.toggle('open');
+  h.classList.toggle('open');
+}
+function switchRutina(id, tab){
+  document.querySelectorAll('.rutina-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.rutina-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+}
+function showNip(id, btn){
+  document.querySelectorAll('.nip-day').forEach(d=>d.classList.remove('active'));
+  document.querySelectorAll('.sub-nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function nipToggle(mainEl){
+  const tips = mainEl.nextElementSibling;
+  const btn = mainEl.querySelector('.nip-toggle');
+  const open = tips.classList.toggle('open');
+  btn.textContent = open ? '▲ Ocultar tips' : '▼ Tips de Jeff';
+}
+</script>
+</body>
+</html>
